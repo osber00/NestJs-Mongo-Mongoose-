@@ -1,0 +1,28 @@
+# docker-compose.yml
+# Solo usamos Docker para Mongo, NestJS corre en la máquina local
+
+version: "3.9"
+
+services:
+  mongodb:
+    image: mongo:8 # Última versión estable de MongoDB
+    container_name: nest-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017" # Expone el puerto para que NestJS (local) se conecte
+    environment:
+      # Credenciales del usuario administrador de Mongo
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpassword
+      MONGO_INITDB_DATABASE: nestdb # Base de datos inicial
+    volumes:
+      - mongo_data:/data/db # Persiste los datos entre reinicios
+    networks:
+      - nest-network
+
+volumes:
+  mongo_data: # Volumen nombrado para persistencia
+
+networks:
+  nest-network:
+    driver: bridge
